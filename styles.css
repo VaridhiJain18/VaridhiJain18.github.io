@@ -142,7 +142,7 @@ figcaption { font-size: .92rem; }
 .loop path { fill: none; stroke: var(--pink); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
 .loop .tokens { fill: var(--blush); }
 .loop rect { fill: var(--pink); }
-.loop text { fill: var(--black); font: 700 19px var(--body); text-anchor: middle; dominant-baseline: central; }
+.loop text { fill: var(--black); font: 700 18px var(--body); text-anchor: middle; dominant-baseline: central; }
 
 /* Experience: accordion */
 .experience { padding-block: clamp(5rem, 10vw, 9rem); }
@@ -170,7 +170,7 @@ figcaption { font-size: .92rem; }
 .helix h3 { font-size: 1.5rem; }
 .helix p { font-size: 1rem; margin-top: .3rem; }
 
-.spin .gallery { padding: 0; height: 520vh; }
+.spin .gallery { padding: 0; height: 320vh; }
 .spin .gallery-sticky { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .spin .gallery-head { position: absolute; inset: 0; z-index: 2; margin-inline: auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; pointer-events: none; }
 .spin .gallery-head h2 { max-width: 6.5em; font-size: clamp(2.6rem, 5.4vw, 4.8rem); }
@@ -206,6 +206,7 @@ figcaption { font-size: .92rem; }
 .filter { flex-wrap: wrap; border-radius: 24px; margin-top: 1.4rem; }
 #courses { list-style: none; padding: 0; margin-top: 1.8rem; columns: 3 17rem; column-gap: 2.5rem; }
 #courses li { break-inside: avoid; padding-block: .6rem; border-bottom: 1px solid var(--rule); color: var(--blush); transition: opacity .3s; }
+#courses li span { font-size: .8rem; font-weight: 700; color: var(--pink); margin-left: .4rem; }
 #courses li.dim { opacity: .28; }
 .skills dl { margin-top: 1.4rem; display: grid; gap: 1rem; }
 .skills dl div { display: grid; grid-template-columns: 11rem 1fr; gap: .2rem 2rem; }
@@ -244,7 +245,8 @@ figcaption { font-size: .92rem; }
   .spin .gallery-head { justify-content: flex-start; padding-top: 5rem; }
   .spin .gallery-head h2 { font-size: 2.3rem; max-width: none; }
   .spin .caption { position: absolute; left: 0; bottom: 5.2rem; width: 100%; min-height: 9rem; margin: 0; }
-  .spin .gallery-nav { position: absolute; left: 0; bottom: 1.2rem; }
+  .spin .gallery-nav { position: absolute; left: 0; bottom: 1.2rem; gap: .4rem; }
+  .gallery-nav .btn { padding: .7rem .95rem; font-size: .95rem; }
   .spin .spiral { inset: 8rem 0 14.5rem; overflow: clip; }
 }
 

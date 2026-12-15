@@ -110,8 +110,8 @@
     el.style.r = `${Math.sqrt(share) * 52}px`;
   });
   weigh('probe');
-  $$('.seg button').forEach((b) => b.addEventListener('click', () => {
-    $$('.seg button').forEach((o) => o.setAttribute('aria-pressed', o === b));
+  $$('.networks .seg button').forEach((b) => b.addEventListener('click', () => {
+    $$('.networks .seg button').forEach((o) => o.setAttribute('aria-pressed', o === b));
     weigh(b.dataset.w);
   }));
 
@@ -195,7 +195,7 @@
   fillLine();
   $$('.filter button').forEach((b) => b.addEventListener('click', () => {
     $$('.filter button').forEach((o) => o.setAttribute('aria-pressed', o === b));
-    $$('#courses li').forEach((li) => li.classList.toggle('dim', b.dataset.s !== 'all' && li.dataset.s !== b.dataset.s));
+    $$('#courses li').forEach((li) => li.classList.toggle('dim', b.dataset.s !== 'all' && !(b.dataset.s === 'cmu' ? 'cmu' in li.dataset : li.dataset.s === b.dataset.s)));
   }));
   /* Navigation: mark the current section */
   const links = $$('.nav nav a'), sections = links.map((a) => $(a.hash));
