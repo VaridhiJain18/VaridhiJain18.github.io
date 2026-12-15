@@ -23,7 +23,7 @@
   /* Hero: simulated price paths */
   const hero = $('#home'), cv = $('#paths'), ctx = cv.getContext('2d');
   const STEPS = 150, COUNT = 34;
-  let paths = [], started = 0;
+  let paths = [], started = 0, drawn = -1;
   const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
   const simulate = () => {
     paths = Array.from({ length: COUNT }, () => {
@@ -35,88 +35,25 @@
   const size = () => {
     const d = Math.min(devicePixelRatio || 1, 2);
     cv.width = hero.clientWidth * d; cv.height = hero.clientHeight * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.setTransform(d, 0, 0, d, 0, 0); drawn = -1;
   };
   const drawPaths = (now) => {
-    const w = hero.clientWidth, h = hero.clientHeight, age = calm ? 7000 : now - started;
-    const upto = clamp(age / 5500) * STEPS;
+    const upto = calm ? STEPS : clamp((now - started) / 5500) * STEPS;
+    if (upto === drawn) return;
+    drawn = upto;
+    const w = hero.clientWidth, h = hero.clientHeight;
     ctx.clearRect(0, 0, w, h);
     ctx.lineJoin = 'round';
     paths.forEach((p, k) => {
       ctx.beginPath();
       for (let i = 0; i <= upto; i++) ctx.lineTo(i / STEPS * w, h * (.52 - p[i] * .62));
-      ctx.strokeStyle = k % 7 === 0 ? '#cfe86b' : k % 3 === 0 ? '#ffffff' : '#c4175c';
-      ctx.globalAlpha = .75 * (1 - smooth((age - 9000) / 1400));
-      ctx.lineWidth = k % 7 === 0 ? 3 : 1.6;
+      ctx.strokeStyle = k % 7 === 0 ? '#ffc2d8' : k % 3 === 0 ? '#ff5c97' : '#8a2f57';
+      ctx.lineWidth = k % 7 === 0 ? 2.2 : 1.3;
       ctx.stroke();
     });
-    if (age > 10600) simulate();
-  };
-  size(); simulate();
+  };  simulate(); size();
   addEventListener('resize', () => { size(); if (calm) drawPaths(0); });
   calm ? drawPaths(0) : whileVisible(hero, drawPaths);
-
-  /* Hero: glass shatter */
-  const wrap = $('#paneWrap'), pane = $('#pane'), smash = $('#smash'), repair = $('#repair');
-  const shardShapes = (px, py, w, h) => {
-    const spokes = 13, far = Math.hypot(w, h), rings = [0, .07, .18, .38, 1.05].map((k) => k * far);
-    const angles = Array.from({ length: spokes }, (_, i) => (i + (Math.random() - .5) * .65) / spokes * Math.PI * 2);
-    const pts = rings.map((r) => angles.map((a) => {
-      const rr = r && r < far ? r * (.75 + Math.random() * .5) : r;
-      return [px + Math.cos(a) * rr, py + Math.sin(a) * rr];
-    }));
-    const out = [];
-    for (let i = 1; i < rings.length; i++) for (let j = 0; j < spokes; j++) {
-      const n = (j + 1) % spokes;
-      const poly = i === 1 ? [[px, py], pts[1][j], pts[1][n]] : [pts[i - 1][j], pts[i][j], pts[i][n], pts[i - 1][n]];
-      if (Math.max(...poly.map((p) => p[0])) < 0 || Math.min(...poly.map((p) => p[0])) > w) continue;
-      if (Math.max(...poly.map((p) => p[1])) < 0 || Math.min(...poly.map((p) => p[1])) > h) continue;
-      out.push(poly);
-    }
-    return out;
-  };
-  let busy = false;
-  const shatter = (px, py, focus) => {
-    if (busy || hero.classList.contains('broken')) return;
-    const w = pane.clientWidth, h = pane.clientHeight;
-    if (!calm) {
-      busy = true;
-      const all = shardShapes(px, py, w, h).map((poly) => {
-        const s = pane.cloneNode(true);
-        s.removeAttribute('id'); s.setAttribute('aria-hidden', 'true'); s.classList.add('shard');
-        s.style.clipPath = `polygon(${poly.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
-        const cx = clamp(poly.reduce((a, p) => a + p[0], 0) / poly.length, 0, w);
-        const cy = clamp(poly.reduce((a, p) => a + p[1], 0) / poly.length, 0, h);
-        s.style.transformOrigin = `${cx}px ${cy}px`;
-        // Heading text must not repeat for assistive tech or page search
-        $$('h1', s).forEach((e) => { const d = document.createElement('div'); d.className = 'shard-h'; d.innerHTML = e.innerHTML; e.replaceWith(d); });
-        wrap.append(s);
-        const dx = cx - px, dy = cy - py, dist = Math.hypot(dx, dy) || 1, push = 60 + Math.random() * 150;
-        const spin = () => (Math.random() - .5) * 2;
-        const crack = `translate(${dx / dist * 5}px, ${dy / dist * 5}px) rotate(${spin() * 1.2}deg)`;
-        return s.animate([
-          { transform: 'none', opacity: 1 },
-          { transform: crack, opacity: 1, offset: .1, easing: 'linear' },
-          { transform: crack, opacity: 1, offset: .24, easing: 'cubic-bezier(.45,0,.9,.6)' },
-          { transform: `translate(${dx / dist * push}px, ${innerHeight + 200}px) rotate3d(${spin()},${spin()},${spin()},${200 + Math.random() * 260}deg)`, opacity: 1 }
-        ], { duration: 1500 + Math.random() * 500, delay: dist * .16, fill: 'both' }).finished.finally(() => s.remove());
-      });
-      Promise.allSettled(all).then(() => { busy = false; });
-    }
-    hero.classList.add('broken');
-    if (focus) repair.focus({ preventScroll: true });
-  };
-  pane.addEventListener('click', (e) => {
-    const r = pane.getBoundingClientRect();
-    shatter(e.clientX - r.left, e.clientY - r.top);
-  });
-  smash.addEventListener('click', () => shatter(pane.clientWidth * .5, pane.clientHeight * .45, true));
-  repair.addEventListener('click', () => {
-    if (busy) return;
-    hero.classList.remove('broken');
-    if (!calm) wrap.animate([{ opacity: 0, transform: 'translateY(-40px) scale(1.04)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    smash.focus({ preventScroll: true });
-  });
 
   /* Exploded view */
   const explode = $('#explode'), stage = $('#stage'), plates = $$('.plate'), plabels = $$('.plabel'), gaps = $$('.gap'), errors = $$('#errors li');
@@ -246,38 +183,20 @@
     addEventListener('pointercancel', () => { drag = null; });
   }
 
-  /* Contact: letters that follow the pointer */
-  if (!calm) {
-    const contact = $('#contact'), box = $('#follow');
-    const letters = [..."let's talk risk and food"].map((ch) => {
-      const s = document.createElement('span');
-      s.textContent = ch === ' ' ? ' ' : ch;
-      box.append(s);
-      return { s, x: innerWidth * .5, y: 200 };
-    });
-    let mouse = null, lastFs = 0;
-    document.fonts?.ready.then(() => { lastFs = 0; });
-    contact.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const r = contact.getBoundingClientRect();
-      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
-    });
-    contact.addEventListener('pointerleave', () => { mouse = null; });
-    whileVisible(contact, (t) => {
-      const W = contact.clientWidth, H = contact.clientHeight, fs = parseFloat(getComputedStyle(box).fontSize);
-      if (fs !== lastFs) { lastFs = fs; letters.forEach((l) => { l.w = l.s.getBoundingClientRect().width; }); }
-      // With no mouse, wander through the empty space.
-      const narrow = W < 821;
-      const head = mouse || (narrow ? { x: W * (.04 + .04 * Math.sin(t / 2300)), y: H * (.18 + .04 * Math.sin(t / 1300)) } : { x: W * (.62 + .3 * Math.sin(t / 2300)), y: H * (.3 + .13 * Math.sin(t / 1300)) });
-      letters.forEach((l, i) => {
-        const to = i ? { x: letters[i - 1].x + letters[i - 1].w + 1, y: letters[i - 1].y } : { x: head.x + 22, y: head.y - 10 };
-        const k = i ? .42 : .2;
-        l.x += (to.x - l.x) * k; l.y += (to.y - l.y) * k;
-        l.s.style.transform = `translate(${l.x}px, ${l.y}px)`;
-      });
-    });
-  }
-
+  /* Education: timeline fills as you scroll, and courses highlight by subject */
+  const timeline = $('#timeline');
+  const fillLine = () => {
+    const r = timeline.getBoundingClientRect();
+    timeline.style.setProperty('--done', clamp((innerHeight * .65 - r.top) / r.height));
+    $$('.entry', timeline).forEach((e) => e.classList.toggle('reached', e.getBoundingClientRect().top < innerHeight * .65));
+  };
+  addEventListener('scroll', fillLine, { passive: true });
+  addEventListener('resize', fillLine);
+  fillLine();
+  $$('.filter button').forEach((b) => b.addEventListener('click', () => {
+    $$('.filter button').forEach((o) => o.setAttribute('aria-pressed', o === b));
+    $$('#courses li').forEach((li) => li.classList.toggle('dim', b.dataset.s !== 'all' && li.dataset.s !== b.dataset.s));
+  }));
   /* Navigation: mark the current section */
   const links = $$('.nav nav a'), sections = links.map((a) => $(a.hash));
   const mark = () => {

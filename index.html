@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Varidhi Jain | Quantitative Finance and Computer Science</title>
   <meta name="description" content="Varidhi Jain studies quantitative finance and computer science at NUS. Current work: Monte Carlo option pricing error, internet latency measurement, and business automation.">
-  <meta name="theme-color" content="#ff5c97">
+  <meta name="theme-color" content="#0a0708">
   <meta property="og:title" content="Varidhi Jain">
   <meta property="og:description" content="Quantitative finance and computer science at NUS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://varidhijain18.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5c97'/%3E%3Cpath d='M5 22 11 13l5 5 4-9 7 12' fill='none' stroke='%232b0a1e' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0708'/%3E%3Cpath d='M5 22 11 13l5 5 4-9 7 12' fill='none' stroke='%23ff5c97' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -32,19 +32,16 @@
   </header>
 
   <main>
-    <!-- Hero: simulated price paths behind a pane of glass that can be shattered -->
+    <!-- Hero: simulated price paths -->
     <section id="home" class="hero">
       <canvas id="paths" aria-hidden="true"></canvas>
-      <div class="behind" id="behind">
-        <p class="tagline">High risk appetite. <span>Higher food appetite.</span></p>
-        <button class="btn" id="repair" type="button">Put the glass back</button>
-      </div>
-      <div class="pane-wrap" id="paneWrap">
-        <div class="pane" id="pane">
-          <h1>Varidhi <span>Jain</span></h1>
-          <p>Quantitative finance and computer science at NUS. I'm drawn to problems where maths meets uncertainty, and to how models hold up under stress.</p>
+      <div class="wrap">
+        <h1>Varidhi Jain</h1>
+        <p>Quantitative finance and computer science at the National University of Singapore. I work on problems where mathematics meets uncertainty, with a focus on how models hold up under stress.</p>
+        <div class="links">
+          <a class="btn solid" href="#now">Current work</a>
+          <a class="btn" href="#contact">Contact</a>
         </div>
-        <button class="btn solid" id="smash" type="button">Stress-test the glass</button>
       </div>
     </section>
 
@@ -190,7 +187,7 @@
     <section id="gallery" class="gallery">
       <div class="gallery-sticky">
         <div class="wrap gallery-head">
-          <h2>Projects, people and play</h2>
+          <h2>Projects and leadership</h2>
           <div class="caption" id="caption" aria-live="polite"></div>
           <div class="gallery-nav">
             <button class="btn" type="button" id="prev">Previous</button>
@@ -209,7 +206,7 @@
             <li><canvas data-art="globe" aria-hidden="true"></canvas><h3>NEFMC</h3><p>Director in 2024 for the National Economics and Financial Management Challenge: 400+ participants and 90+ sponsors across 15+ countries.</p></li>
             <li><canvas data-art="shuttle" aria-hidden="true"></canvas><h3>Badminton</h3><p>NUS College team. Champions at the Inter College Games 2025 and Tarang 2024.</p></li>
             <li><canvas data-art="buttons" aria-hidden="true"></canvas><h3>Impact Experience Project</h3><p>Led a digital literacy programme for 70+ older adults in Singapore, with partners including Care Corner.</p></li>
-            <li><canvas data-art="voices" aria-hidden="true"></canvas><h3>Debate, poetry, improv</h3><p>School debate team, and still fond of anything that involves thinking out loud in front of people.</p></li>
+            <li><canvas data-art="voices" aria-hidden="true"></canvas><h3>Debate, poetry, improv</h3><p>Member of the school debate team, with a continuing interest in poetry and improvisation.</p></li>
             <li><canvas data-art="pennants" aria-hidden="true"></canvas><h3>School prefect</h3><p>Led the student body at La Martiniere for Girls across 35+ school events.</p></li>
           </ul>
         </div>
@@ -219,55 +216,114 @@
     <section id="education" class="education">
       <div class="wrap">
         <h2>Education</h2>
-        <div class="schools">
-          <article>
-            <h3>National University of Singapore</h3>
-            <p class="when">2023 to May 2027</p>
-            <p>Double major in Quantitative Finance (B.Sc. Hons) and Computer Science, with minors in Economics and Mathematics. NUS College.</p>
-            <p>GPA 4.32 / 5.00. NISM Research Analyst Certification, 2024.</p>
-          </article>
-          <article>
-            <h3>Carnegie Mellon University</h3>
-            <p class="when">January to May 2026</p>
-            <p>Academic exchange in Computational Finance and Computer Science.</p>
-          </article>
-          <article>
-            <h3>La Martiniere for Girls</h3>
-            <p class="when">2014 to 2023</p>
-            <p>ISC Class XII: 98.25%, All India Rank 7, state topper in Hindi. ICSE Class X: 98%.</p>
-            <p>D. E. Lawrence Prize for Mathematics, first among 200+ students. Telegraph School Award 2022.</p>
-          </article>
+        <ol class="timeline" id="timeline">
+          <li class="entry">
+            <p class="when">2023 to May 2027<br>Singapore</p>
+            <div>
+              <h3>National University of Singapore</h3>
+              <p class="degree">B.Sc. (Honours) in Quantitative Finance, with a second major in Computer Science</p>
+              <ul>
+                <li>Minors in Economics and Mathematics</li>
+                <li>Member of NUS College, the university's honours college</li>
+                <li>Teaching Assistant for QF2104 and the master's-level IND5003, and academic writing tutor at the NUSC Writers' Centre, since August 2026</li>
+                <li>Final year project on Monte Carlo option pricing, August 2026 to May 2027</li>
+              </ul>
+            </div>
+            <dl class="figures"><div><dt>GPA out of 5.00</dt><dd>4.32</dd></div></dl>
+          </li>
+          <li class="entry">
+            <p class="when">January to May 2026<br>Pittsburgh, USA</p>
+            <div>
+              <h3>Carnegie Mellon University</h3>
+              <p class="degree">Academic exchange in Computational Finance and Computer Science</p>
+              <ul>
+                <li>Software systems project: contributed a feature to Pydantic, reviewed and merged to main</li>
+                <li>Mentor and Community Lead, Girls Who Code</li>
+              </ul>
+            </div>
+          </li>
+          <li class="entry">
+            <p class="when">2024<br>India</p>
+            <div>
+              <h3>NISM Research Analyst</h3>
+              <p class="degree">Professional certification, National Institute of Securities Markets</p>
+            </div>
+          </li>
+          <li class="entry">
+            <p class="when">2014 to 2023<br>India</p>
+            <div>
+              <h3>La Martiniere for Girls</h3>
+              <p class="degree">ISC (Class XII, 2023) and ICSE (Class X, Science with Computer)</p>
+              <ul>
+                <li>State topper in Hindi, ISC</li>
+                <li>D. E. Lawrence Prize for Mathematics, ranked first among 200+ students</li>
+                <li>Telegraph School Award 2022, for all-round excellence</li>
+                <li>School Prefect, leading the student body across 35+ events</li>
+              </ul>
+            </div>
+            <dl class="figures">
+              <div><dt>All India Rank, ISC</dt><dd>7</dd></div>
+              <div><dt>ISC, Class XII</dt><dd>98.25%</dd></div>
+              <div><dt>ICSE, Class X</dt><dd>98%</dd></div>
+            </dl>
+          </li>
+        </ol>
+
+        <div class="coursework">
+          <h3>Coursework</h3>
+          <div class="seg filter" role="group" aria-label="Highlight courses by subject">
+            <button type="button" data-s="all" aria-pressed="true">All</button>
+            <button type="button" data-s="q" aria-pressed="false">Quant and maths</button>
+            <button type="button" data-s="c" aria-pressed="false">Computing</button>
+            <button type="button" data-s="e" aria-pressed="false">Economics</button>
+            <button type="button" data-s="i" aria-pressed="false">Interdisciplinary</button>
+          </div>
+          <ul id="courses">
+            <li data-s="q">Continuous Time Finance</li>
+            <li data-s="q">Mathematical Models of Financial Derivatives</li>
+            <li data-s="q">Financial Modelling and Computation</li>
+            <li data-s="q">Fundamentals of Quantitative Finance</li>
+            <li data-s="q">Introduction to Quantitative Finance</li>
+            <li data-s="q">Investment Instruments and Risk Management</li>
+            <li data-s="q">Probability Theory</li>
+            <li data-s="q">Regression Analysis</li>
+            <li data-s="q">Linear Algebra I and II</li>
+            <li data-s="q">Multivariable Calculus</li>
+            <li data-s="q">Set Theory</li>
+            <li data-s="q">Quantum Computation</li>
+            <li data-s="c">Data Structures and Algorithms</li>
+            <li data-s="c">Operating Systems</li>
+            <li data-s="c">Computer Systems</li>
+            <li data-s="c">Software Engineering</li>
+            <li data-s="c">Discrete Structures</li>
+            <li data-s="c">Programming Methodology I and II</li>
+            <li data-s="c">Artificial Intelligence and Society</li>
+            <li data-s="e">Econometrics</li>
+            <li data-s="e">Microeconomic Analysis</li>
+            <li data-s="e">Macroeconomic Analysis</li>
+            <li data-s="e">Quantitative Methods for Economic Analysis</li>
+            <li data-s="i">Nanoscale Science</li>
+            <li data-s="i">Design Thinking</li>
+            <li data-s="i">Global Narratives</li>
+          </ul>
         </div>
 
-        <div class="lists">
-          <div>
-            <h3>Coursework</h3>
-            <dl>
-              <dt>Quant and maths</dt><dd>Continuous Time Finance, Mathematical Models of Financial Derivatives, Financial Modelling and Computation, Investment Instruments and Risk Management, Probability, Regression Analysis, Linear Algebra I and II, Multivariable Calculus, Set Theory, Quantum Computation</dd>
-              <dt>Computing</dt><dd>Data Structures and Algorithms, Operating Systems, Computer Systems, Software Engineering, Discrete Structures, Programming Methodology I and II, AI and Society</dd>
-              <dt>Economics</dt><dd>Econometrics, Microeconomic Analysis, Macroeconomic Analysis, Quantitative Methods</dd>
-              <dt>Further afield</dt><dd>Nanoscale Science, Design Thinking, Global Narratives</dd>
-            </dl>
-          </div>
-          <div>
-            <h3>Skills</h3>
-            <dl>
-              <dt>Languages</dt><dd>Python, C++, C, Java, R, SQL, VBA</dd>
-              <dt>Modelling</dt><dd>Factor models (PCA), mean reversion, time series, regression, signal generation, backtesting, optimisation, transaction-cost modelling, Monte Carlo simulation, VaR and CVaR</dd>
-              <dt>Tools</dt><dd>NumPy, Pandas, Scikit-learn, Matplotlib, Seaborn, Git, Linux, LaTeX, Bloomberg Terminal, Tableau, Power BI</dd>
-              <dt>Domain</dt><dd>Market microstructure, derivatives pricing, risk management, financial modelling</dd>
-            </dl>
-          </div>
+        <div class="skills">
+          <h3>Skills</h3>
+          <dl>
+            <div><dt>Languages</dt><dd>Python, C++, C, Java, R, SQL, VBA</dd></div>
+            <div><dt>Modelling</dt><dd>Factor models (PCA), mean reversion, time series, regression, signal generation, backtesting, optimisation, transaction-cost modelling, Monte Carlo simulation, VaR and CVaR</dd></div>
+            <div><dt>Tools</dt><dd>NumPy, Pandas, Scikit-learn, Matplotlib, Seaborn, Git, Linux, LaTeX, Bloomberg Terminal, Tableau, Power BI</dd></div>
+            <div><dt>Domain</dt><dd>Market microstructure, derivatives pricing, risk management, financial modelling</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- Contact: letters that follow the pointer -->
     <section id="contact" class="contact">
-      <div class="follow" id="follow" aria-hidden="true"></div>
       <div class="wrap">
-        <h2>Say hello</h2>
-        <p>I'm always open to new opportunities, collaborations and interesting problems in quantitative finance and technology.</p>
+        <h2>Get in touch</h2>
+        <p>I'm open to opportunities, collaborations and research in quantitative finance and technology.</p>
         <div class="links">
           <a class="btn solid" href="mailto:varidhi.sg@gmail.com">varidhi.sg@gmail.com</a>
           <a class="btn" href="https://www.linkedin.com/in/varidhijain-profile" target="_blank" rel="noopener">LinkedIn</a>
