@@ -1,7 +1,7 @@
-/* Generative artwork for the accordion and the spiral gallery.
+/* Generative artwork for the experience cards and the spiral gallery.
    Each piece is drawn from a fixed seed, so it looks the same on every visit. */
 (() => {
-  const PINK = '#ff5c97', DEEP = '#b3235f', WINE = '#1d0d15', PLUM = '#3a1628', MAUVE = '#8a2f57', BLUSH = '#ffc2d8', PAPER = '#f3dbe5', NIGHT = '#150b10';
+  const PINK = '#eeaac0', DEEP = '#93596d', WINE = '#191215', PLUM = '#2b1e24', MAUVE = '#6b4655', BLUSH = '#f9e1e9', PAPER = '#efe6ea', NIGHT = '#121011';
   const TAU = Math.PI * 2;
 
   const seeded = (s) => () => {
@@ -198,7 +198,7 @@
   };
 
   document.querySelectorAll('canvas[data-art]').forEach((cv, i) => {
-    const wide = cv.closest('.panel');
+    const wide = cv.closest('.job');
     cv.width = wide ? 1000 : 560;
     cv.height = 700;
     const c = cv.getContext('2d');

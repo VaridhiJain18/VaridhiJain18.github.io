@@ -47,11 +47,12 @@
     paths.forEach((p, k) => {
       ctx.beginPath();
       for (let i = 0; i <= upto; i++) ctx.lineTo(i / STEPS * w, h * (.52 - p[i] * .62));
-      ctx.strokeStyle = k % 7 === 0 ? '#ffc2d8' : k % 3 === 0 ? '#ff5c97' : '#8a2f57';
+      ctx.strokeStyle = k % 7 === 0 ? '#f9e1e9' : k % 3 === 0 ? '#eeaac0' : '#6b4655';
       ctx.lineWidth = k % 7 === 0 ? 2.2 : 1.3;
       ctx.stroke();
     });
-  };  simulate(); size();
+  };
+  simulate(); size();
   addEventListener('resize', () => { size(); if (calm) drawPaths(0); });
   calm ? drawPaths(0) : whileVisible(hero, drawPaths);
 
@@ -85,7 +86,8 @@
   };
   if (calm) { drawExplode(); addEventListener('resize', drawExplode); } else whileVisible(explode, drawExplode);
 
-  /* Networks: how much each probe counts */
+  /* Networks: how much each probe counts (runs only when the section is shown) */
+  if ($('#weights')) {
   const svg = $('#weights'), NS = 'http://www.w3.org/2000/svg';
   const nets = [
     { x: 118, y: 112, n: 14, users: 45 }, { x: 290, y: 88, n: 8, users: 30 }, { x: 412, y: 190, n: 5, users: 17 },
@@ -114,29 +116,33 @@
     $$('.networks .seg button').forEach((o) => o.setAttribute('aria-pressed', o === b));
     weigh(b.dataset.w);
   }));
+  }
 
-  /* Neon: tokens moving round the loop */
+  /* Neon: tokens moving round the loop (runs only when the section is shown) */
+  if ($('#loopPath')) {
   const loop = $('#loopPath'), len = loop.getTotalLength();
   const moveTokens = (t) => $$('.tokens circle').forEach((c, i) => {
     const p = loop.getPointAtLength(((t / 9000 + i / 3) % 1) * len);
     c.setAttribute('cx', p.x); c.setAttribute('cy', p.y);
   });
   calm ? moveTokens(1500) : whileVisible($('.loop'), moveTokens);
+  }
 
-  /* Experience: accordion */
-  const panels = $$('.panel');
-  const openPanel = (p) => panels.forEach((o) => {
-    o.classList.toggle('open', o === p);
-    $('button', o).setAttribute('aria-expanded', o === p);
-  });
-  const hovers = matchMedia('(hover: hover) and (min-width: 821px)');
-  panels.forEach((p) => {
-    let wait;
-    $('button', p).addEventListener('click', () => openPanel(p));
-    p.addEventListener('pointerenter', () => { if (hovers.matches) wait = setTimeout(() => openPanel(p), 140); });
-    p.addEventListener('pointerleave', () => clearTimeout(wait));
-  });
-
+  /* Experience: cards stick and stack, but only when every card fits on screen */
+  const deck = $('#deck'), jobs = $$('.job');
+  const layDeck = () => {
+    deck.classList.remove('stacked');
+    jobs.forEach((c) => { c.style.minHeight = c.style.top = ''; });
+    if (calm || innerWidth < 821) return;
+    const step = $('header', jobs[0]).offsetHeight, top = 76;
+    const tall = Math.max(...jobs.map((c, i) => c.offsetHeight + i * step));
+    if (top + tall + 12 > innerHeight) return;
+    jobs.forEach((c, i) => { c.style.top = `${top + i * step}px`; c.style.minHeight = `${tall - i * step}px`; });
+    deck.classList.add('stacked');
+  };
+  layDeck();
+  addEventListener('resize', layDeck);
+  document.fonts?.ready.then(layDeck);
   /* Spiral gallery */
   if (!calm) {
     document.documentElement.classList.add('spin');
@@ -197,6 +203,7 @@
     $$('.filter button').forEach((o) => o.setAttribute('aria-pressed', o === b));
     $$('#courses li').forEach((li) => li.classList.toggle('dim', b.dataset.s !== 'all' && !(b.dataset.s === 'cmu' ? 'cmu' in li.dataset : li.dataset.s === b.dataset.s)));
   }));
+
   /* Navigation: mark the current section */
   const links = $$('.nav nav a'), sections = links.map((a) => $(a.hash));
   const mark = () => {

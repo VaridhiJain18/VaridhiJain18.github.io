@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Varidhi Jain | Quantitative Finance and Computer Science</title>
-  <meta name="description" content="Varidhi Jain studies quantitative finance and computer science at NUS. Current work: Monte Carlo option pricing error, internet latency measurement, and business automation.">
+  <meta name="description" content="Varidhi Jain studies quantitative finance and computer science at NUS. Experience in quantitative research, commodities and due diligence, with current work on Monte Carlo option pricing.">
   <meta name="theme-color" content="#0a0708">
   <meta property="og:title" content="Varidhi Jain">
   <meta property="og:description" content="Quantitative finance and computer science at NUS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://varidhijain18.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0708'/%3E%3Cpath d='M5 22 11 13l5 5 4-9 7 12' fill='none' stroke='%23ff5c97' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0708'/%3E%3Cpath d='M5 22 11 13l5 5 4-9 7 12' fill='none' stroke='%23f4b6ca' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -18,13 +18,14 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <a class="skip" href="#now">Skip to content</a>
+  <a class="skip" href="#experience">Skip to content</a>
 
   <header class="nav">
     <a class="nav-name" href="#home" aria-label="Varidhi Jain, back to top"><span class="long">Varidhi Jain</span><span class="short" aria-hidden="true">VJ</span></a>
     <nav aria-label="Sections">
-      <a href="#now">Now</a>
+
       <a href="#experience">Work</a>
+      <a href="#now">Now</a>
       <a href="#gallery">Gallery</a>
       <a href="#education">Study</a>
       <a href="#contact">Contact</a>
@@ -40,12 +41,108 @@
         <p class="tagline">High risk appetite. <span style="display:inline-block">Higher food appetite.</span></p>
         <p>Quantitative finance and computer science at the National University of Singapore. I work on problems where mathematics meets uncertainty, with a focus on how models hold up under stress.</p>
         <div class="links">
-          <a class="btn solid" href="#now">Current Work</a>
+          <a class="btn solid" href="#experience">Work Experience</a>
           <a class="btn" href="#contact">Contact</a>
         </div>
       </div>
     </section>
 
+    <!-- Experience: a deck of cards that stack as you scroll -->
+    <section id="experience" class="experience">
+      <div class="wrap">
+        <h2>Work Experience</h2>
+        <div class="deck" id="deck">
+          <article class="job">
+            <canvas data-art="spreads" aria-hidden="true"></canvas>
+            <header><h3>Graviton Research Capital</h3><p>May to August 2026, India</p></header>
+            <div class="job-body">
+              <div>
+                <p class="role">Quantitative Research and Trading Intern</p>
+                <ul>
+                  <li>Designed and tested a mid-frequency trading strategy end to end, from research and backtesting to live simulation, using statistical factor models in Python and C++.</li>
+                  <li>Engineered signals from microstructure and statistical features with regression, factor decomposition and time-series analysis, iterating on signal decay, robustness and turnover.</li>
+                  <li>Designed transaction-cost-aware position optimisation for hourly futures trading, with turnover controls and P&amp;L attribution diagnostics.</li>
+                  <li>Built the full data ingestion, cleaning and vectorised backtesting pipeline, and automated performance monitoring and parameter-sensitivity analysis across signal variants.</li>
+                </ul>
+              </div>
+              <aside>
+                <dl class="figures"><div><dt>instruments in the equity-derivatives universe</dt><dd>195+</dd></div></dl>
+                <p class="tools">Python, C++, NumPy, Pandas, factor models, backtesting, optimisation</p>
+              </aside>
+            </div>
+          </article>
+
+          <article class="job">
+            <canvas data-art="ribbons" aria-hidden="true"></canvas>
+            <header><h3>Mirae Asset</h3><p>July to August 2025, India</p></header>
+            <div class="job-body">
+              <div>
+                <p class="role">Commodities and Risk Management Intern</p>
+                <ul>
+                  <li>Analysed a decade of correlations across COMEX gold, silver, copper and WTI crude, measuring how co-movement shifts between regimes with rolling-window and DCC-GARCH models.</li>
+                  <li>Generated trading signals with static and dynamic statistical models, and wrote analytical notes used in the desk's daily decisions.</li>
+                  <li>Designed futures and options hedging frameworks for bullion jewellers exposed to MCX prices, weighing risk and reward across instruments.</li>
+                </ul>
+              </div>
+              <aside>
+                <dl class="figures"><div><dt>years of commodity prices, 2015 to 2025</dt><dd>10</dd></div></dl>
+                <p class="tools">DCC-GARCH, correlation analysis, futures, options, hedging</p>
+              </aside>
+            </div>
+          </article>
+
+          <article class="job">
+            <canvas data-art="assets" aria-hidden="true"></canvas>
+            <header><h3>Ernst &amp; Young</h3><p>May to July 2024, India</p></header>
+            <div class="job-body">
+              <div>
+                <p class="role">Due Diligence Intern</p>
+                <ul>
+                  <li>Carried out financial due diligence on M&amp;A transactions, reviewing cash flows, liabilities and revenue streams.</li>
+                  <li>Analysed 200+ media assets and six retail sectors, and benchmarked sector performance.</li>
+                  <li>Built analytical models to support investment decisions across 5+ industries, identifying material financial risks and valuation discrepancies.</li>
+                </ul>
+              </div>
+              <aside>
+                <dl class="figures"><div><dt>in assets under review</dt><dd>$50M+</dd></div></dl>
+                <p class="tools">Due diligence, financial modelling, revenue analysis, benchmarking</p>
+              </aside>
+            </div>
+          </article>
+
+          <article class="job">
+            <canvas data-art="tree" aria-hidden="true"></canvas>
+            <header><h3>NUS Teaching</h3><p>August 2026 to present, Singapore</p></header>
+            <div class="job-body">
+              <div>
+                <p class="role">Teaching Assistant and Academic Writing Tutor</p>
+                <ul>
+                  <li>Teaching Assistant for QF2104, Fundamentals of Quantitative Finance.</li>
+                  <li>Teaching Assistant for IND5003, Data Analytics for Sense-making, a master's-level course.</li>
+                  <li>Academic writing tutor at the NUSC Writers' Centre.</li>
+                </ul>
+              </div>
+              <aside><p class="tools">Quantitative finance, data analytics, academic writing</p></aside>
+            </div>
+          </article>
+
+          <article class="job">
+            <canvas data-art="checks" aria-hidden="true"></canvas>
+            <header><h3>NUS Data Validation</h3><p>December 2025, Singapore</p></header>
+            <div class="job-body">
+              <div>
+                <p class="role">Data Validation Specialist</p>
+                <ul>
+                  <li>Ran structured validation protocols on large research datasets, checking consistency and accuracy.</li>
+                  <li>Implemented consistency checks and reproducibility logic to protect data integrity.</li>
+                </ul>
+              </div>
+              <aside><p class="tools">Data quality, reproducibility, consistency checks</p></aside>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
     <!-- Current project 1: exploded view -->
     <section id="now" class="fyp">
       <div class="wrap intro">
@@ -99,7 +196,7 @@
       </div>
     </section>
 
-    <!-- Current projects 2 and 3 -->
+    <!-- Networks and Neon are hidden until finished. To show them, delete this line and the closing line below.
     <div class="pair">
       <section class="networks" aria-labelledby="net-h">
         <div class="pair-copy">
@@ -134,55 +231,7 @@
         </svg>
       </section>
     </div>
-
-    <!-- Experience: image accordion -->
-    <section id="experience" class="experience">
-      <div class="wrap">
-        <h2>Experience</h2>
-        <div class="accordion" id="accordion">
-          <article class="panel open">
-            <canvas data-art="spreads" aria-hidden="true"></canvas>
-            <h3><button type="button" aria-expanded="true" aria-controls="p1"><span>Graviton Research Capital</span></button></h3>
-            <div class="panel-body" id="p1">
-              <p class="role">Quantitative Research and Trading Intern<br>May to August 2026, India</p>
-              <p>Developed a strategy with statistical factor models across 195+ equity-derivatives instruments in Python and C++. Designed transaction-cost-aware position optimisation for hourly futures trading, and built the data, backtesting and parameter-sensitivity pipeline.</p>
-            </div>
-          </article>
-          <article class="panel">
-            <canvas data-art="tree" aria-hidden="true"></canvas>
-            <h3><button type="button" aria-expanded="false" aria-controls="p2"><span>NUS Teaching</span></button></h3>
-            <div class="panel-body" id="p2">
-              <p class="role">Teaching Assistant and Writing Tutor<br>August 2026 to present</p>
-              <p>Teaching assistant for Fundamentals of Quantitative Finance (QF2104) and the master's-level Data Analytics for Sense-making (IND5003). Academic writing tutor at the NUSC Writers' Centre.</p>
-            </div>
-          </article>
-          <article class="panel">
-            <canvas data-art="ribbons" aria-hidden="true"></canvas>
-            <h3><button type="button" aria-expanded="false" aria-controls="p3"><span>Mirae Asset</span></button></h3>
-            <div class="panel-body" id="p3">
-              <p class="role">Commodities and Risk Management Intern<br>July to August 2025, India</p>
-              <p>Analysed 2015 to 2025 correlations across gold, silver, copper and WTI crude with rolling-window and DCC-GARCH models. Developed MCX hedging frameworks for bullion clients.</p>
-            </div>
-          </article>
-          <article class="panel">
-            <canvas data-art="assets" aria-hidden="true"></canvas>
-            <h3><button type="button" aria-expanded="false" aria-controls="p4"><span>Ernst &amp; Young</span></button></h3>
-            <div class="panel-body" id="p4">
-              <p class="role">Due Diligence Intern<br>May to July 2024, India</p>
-              <p>Worked on financial due diligence for M&amp;A transactions above $50M, covering 200+ assets. Built models to identify material financial risks and valuation discrepancies.</p>
-            </div>
-          </article>
-          <article class="panel">
-            <canvas data-art="checks" aria-hidden="true"></canvas>
-            <h3><button type="button" aria-expanded="false" aria-controls="p5"><span>NUS Data Validation</span></button></h3>
-            <div class="panel-body" id="p5">
-              <p class="role">Data Validation Specialist<br>December 2025</p>
-              <p>Ran structured validation on large research datasets, with consistency and reproducibility checks.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+    End of hidden sections -->
 
     <!-- Spiral gallery -->
     <section id="gallery" class="gallery">
